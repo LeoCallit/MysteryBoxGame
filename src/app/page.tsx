@@ -89,6 +89,14 @@ export default function HomePage() {
             </div>
           )}
           <Link
+            href="/roster"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white"
+          >
+            <Users className="h-4 w-4 text-amber-300" />
+            <span className="hidden sm:inline">ZBA 球员库</span>
+            <span className="sm:hidden">球员库</span>
+          </Link>
+          <Link
             href="/create"
             className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-4 py-2 text-sm font-semibold text-amber-200 transition hover:bg-amber-500/25 hover:border-amber-300/70"
           >

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -9,11 +9,13 @@ import {
   CheckCircle2,
   ClipboardPaste,
   Crown,
+  Database,
   Download,
   Eye,
   EyeOff,
   KeyRound,
   Rocket,
+  Save,
   Settings2,
   Shuffle,
   Sparkles,
@@ -23,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { JerseyBadge } from "@/components/JerseyBadge";
+import { RosterPickerModal } from "@/components/RosterPickerModal";
 import {
   parseBatchPlayersText,
   PRESET_PLAYERS,
@@ -36,6 +39,7 @@ import {
   validatePlayerPool,
   type DraftMode,
   type PlayerInput,
+  type RosterPlayer,
   type StarTier,
 } from "@/types/game";
 
@@ -62,6 +66,63 @@ export default function CreateRoomPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  // Master ZBA Roster Library state
+  const [rosterPlayers, setRosterPlayers] = useState<RosterPlayer[]>([]);
+  const [rosterLoading, setRosterLoading] = useState(true);
+  const [rosterPickerOpen, setRosterPickerOpen] = useState(false);
+  const [savingToRoster, setSavingToRoster] = useState(false);
+
+  const loadMasterRoster = async () => {
+    setRosterLoading(true);
+    try {
+      const res = await fetch("/api/roster", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        setRosterPlayers(data.players || []);
+      }
+    } catch {
+      // ignore fetch error
+    } finally {
+      setRosterLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadMasterRoster();
+    if (
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("pick") === "1"
+    ) {
+      setRosterPickerOpen(true);
+    }
+  }, []);
+
+  const handleSavePoolToMasterRoster = async () => {
+    setSavingToRoster(true);
+    setErrorMsg(null);
+    try {
+      const validItems = players.filter((p) => p.name.trim().length > 0);
+      if (validItems.length === 0) {
+        throw new Error("当前名单为空，无法入库");
+      }
+      const res = await fetch("/api/roster/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ players: validItems, dedupeByName: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "保存到球员库失败");
+      await loadMasterRoster();
+      showToast(
+        `已同步至 ZBA 球员库（新增 ${data.inserted} 人，更新 ${data.updated} 人，总库 ${data.total} 人）`
+      );
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "保存到球员库失败");
+    } finally {
+      setSavingToRoster(false);
+    }
+  };
 
   const validation = useMemo(() => validatePlayerPool(players), [players]);
 
@@ -231,15 +292,24 @@ export default function CreateRoomPage() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleCreateRoom}
-            disabled={submitting || !validation.valid}
-            className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-2.5 text-sm font-black text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            <Rocket className="h-4 w-4" />
-            {submitting ? "正在封箱建房..." : "封箱创建房间"}
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/roster"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:bg-white/10 hover:text-white"
+            >
+              <Database className="h-3.5 w-3.5 text-amber-300" />
+              ZBA 球员库 ({rosterPlayers.length})
+            </Link>
+            <button
+              type="button"
+              onClick={handleCreateRoom}
+              disabled={submitting || !validation.valid}
+              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-2.5 text-sm font-black text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <Rocket className="h-4 w-4" />
+              {submitting ? "正在封箱建房..." : "封箱创建房间"}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -441,6 +511,26 @@ export default function CreateRoomPage() {
 
             {/* Quick preset / import actions */}
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  loadMasterRoster();
+                  setRosterPickerOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 px-3.5 py-1.5 text-xs font-black text-slate-950 shadow-[0_0_20px_rgba(52,211,153,0.35)] transition hover:brightness-110"
+              >
+                <Database className="h-3.5 w-3.5" />
+                从 ZBA 球员库选 20 人 ({rosterPlayers.length})
+              </button>
+              <button
+                type="button"
+                disabled={savingToRoster}
+                onClick={handleSavePoolToMasterRoster}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/20 disabled:opacity-50"
+              >
+                <Save className="h-3.5 w-3.5" />
+                {savingToRoster ? "同步中..." : "存回球员库"}
+              </button>
               <button
                 type="button"
                 onClick={() => handleLoadPreset(PRESET_PLAYERS, "NBA 巨星示例")}
@@ -683,6 +773,19 @@ export default function CreateRoomPage() {
           </button>
         </div>
       </div>
+
+      {/* Master ZBA Roster Picker Modal */}
+      <RosterPickerModal
+        open={rosterPickerOpen}
+        roster={rosterPlayers}
+        loading={rosterLoading}
+        onConfirm={(chosen20) => {
+          setPlayers(chosen20);
+          setRosterPickerOpen(false);
+          showToast("已从 ZBA 球员库填入本场 20 人盲盒名单！");
+        }}
+        onClose={() => setRosterPickerOpen(false)}
+      />
 
       {/* Batch Import Modal */}
       {batchModalOpen && (

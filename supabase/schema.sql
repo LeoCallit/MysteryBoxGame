@@ -125,3 +125,27 @@ BEGIN
     ALTER PUBLICATION supabase_realtime ADD TABLE public.room_picks;
   END IF;
 END $$;
+
+-- ============================================================================
+-- 6. ZBA 常驻球员库表（持久化管理联赛所有球员，每次建房直接从中勾选 20 人）
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS public.roster_players (
+  id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name              text NOT NULL,
+  stars             int NOT NULL CHECK (stars BETWEEN 2 AND 5),
+  position          text NOT NULL DEFAULT '全能',
+  jersey_number     text NOT NULL DEFAULT '',
+  avatar_url        text NOT NULL DEFAULT '',
+  bio               text NOT NULL DEFAULT '',
+  created_at        timestamptz NOT NULL DEFAULT now(),
+  updated_at        timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_roster_players_stars ON public.roster_players(stars DESC, created_at ASC);
+
+ALTER TABLE public.roster_players ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "roster_players_public_read" ON public.roster_players;
+CREATE POLICY "roster_players_public_read" ON public.roster_players
+  FOR SELECT USING (true);
+

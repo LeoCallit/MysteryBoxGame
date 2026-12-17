@@ -24,6 +24,11 @@ export interface PlayerPublic {
   bio: string;
 }
 
+export interface RosterPlayer extends PlayerPublic {
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface PickPublic {
   id: string;
   boxIndex: number; // 1..20
