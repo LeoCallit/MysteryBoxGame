@@ -78,7 +78,7 @@ export function RemainingStarCounter({
             key={tier}
             title={`${theme.label}：剩余 ${left} / ${total}`}
             className={cn(
-              "flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition-all tabular-nums",
+              "flex shrink-0 items-center gap-1 rounded-lg border px-1.5 py-0.5 text-[11px] font-semibold transition-all tabular-nums sm:px-2 sm:py-1 sm:text-xs",
               exhausted
                 ? "border-white/5 bg-slate-900/40 text-slate-600 line-through"
                 : cn(theme.badgeBg, theme.badgeText)

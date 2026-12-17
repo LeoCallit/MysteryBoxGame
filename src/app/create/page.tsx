@@ -273,38 +273,40 @@ export default function CreateRoomPage() {
   return (
     <div className="min-h-screen pb-28">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#050811]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#050811]/88 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3.5 py-3 sm:px-8 sm:py-3.5">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <Link
               href="/"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white sm:h-9 sm:w-9"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <div>
-              <h1 className="text-base font-black tracking-wide text-white sm:text-lg">
-                配置 20 盲盒球员池 & 约战规则
+            <div className="min-w-0">
+              <h1 className="truncate text-sm font-black tracking-wide text-white sm:text-lg">
+                配置 20 盲盒 & 约战规则
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="hidden text-xs text-slate-400 sm:block">
                 封箱后将在服务端随机打乱入盒，任何客户端无法提前透视
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/roster"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-200 transition hover:bg-white/10 hover:text-white sm:px-3.5 sm:py-2"
             >
               <Database className="h-3.5 w-3.5 text-amber-300" />
-              ZBA 球员库 ({rosterPlayers.length})
+              <span className="hidden sm:inline">ZBA 球员库</span>
+              <span className="sm:hidden">球员库</span>
+              <span>({rosterPlayers.length})</span>
             </Link>
             <button
               type="button"
               onClick={handleCreateRoom}
               disabled={submitting || !validation.valid}
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-2.5 text-sm font-black text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-2.5 text-sm font-black text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Rocket className="h-4 w-4" />
               {submitting ? "正在封箱建房..." : "封箱创建房间"}
@@ -746,18 +748,21 @@ export default function CreateRoomPage() {
       </main>
 
       {/* Bottom Sticky Launch Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-white/10 bg-[#050811]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
+      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-white/10 bg-[#050811]/92 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3.5 py-2.5 sm:px-8 sm:py-3">
           <div className="min-w-0 text-xs sm:text-sm">
             {validation.valid ? (
               <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-300">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                20 人盲盒池已校验通过（5★×4 · 4★×4 · 3★×8 · 2★×4）
+                <span className="sm:hidden">20人配额已校验通过</span>
+                <span className="hidden sm:inline">
+                  20 人盲盒池已校验通过（5★×4 · 4★×4 · 3★×8 · 2★×4）
+                </span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 font-semibold text-amber-300 truncate">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-amber-300 truncate max-w-[200px] sm:max-w-none">
                 <AlertCircle className="h-4 w-4 shrink-0" />
-                {validation.errors[0]}
+                <span className="truncate">{validation.errors[0]}</span>
               </span>
             )}
           </div>
@@ -766,7 +771,7 @@ export default function CreateRoomPage() {
             type="button"
             onClick={handleCreateRoom}
             disabled={submitting || !validation.valid}
-            className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 px-6 py-2.5 text-sm font-black text-slate-950 shadow-[0_0_28px_rgba(245,158,11,0.4)] transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 px-4 py-2 text-xs font-black text-slate-950 shadow-[0_0_28px_rgba(245,158,11,0.4)] transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed sm:gap-2 sm:px-6 sm:py-2.5 sm:text-sm"
           >
             <Rocket className="h-4 w-4" />
             {submitting ? "封箱中..." : "封箱创建房间"}

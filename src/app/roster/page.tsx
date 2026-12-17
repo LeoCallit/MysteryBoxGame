@@ -244,18 +244,18 @@ export default function RosterManagementPage() {
     <div className="min-h-screen pb-20">
       {/* Top Sticky Header */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#050811]/88 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-8">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-3 sm:px-8 sm:py-3.5">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <Link
               href="/"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white sm:h-9 sm:w-9"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-black tracking-wide text-white sm:text-lg">
-                  ZBA 常驻球员库管理
+                <h1 className="truncate text-sm font-black tracking-wide text-white sm:text-lg">
+                  ZBA 球员库
                 </h1>
                 {mode && (
                   <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-semibold text-slate-300">
@@ -264,26 +264,27 @@ export default function RosterManagementPage() {
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="hidden text-xs text-slate-400 sm:block">
                 统一维护所有 ZBA 球友档案与星级，每次开局直接从中勾选 20 人即可封箱
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={openCreateModal}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-500/15 px-3.5 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-amber-400/50 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25 sm:gap-1.5 sm:px-3.5 sm:py-2"
             >
-              <Plus className="h-4 w-4" />
-              新增球员
+              <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <span>新增</span>
+              <span className="hidden sm:inline">球员</span>
             </button>
             <Link
               href="/create?pick=1"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 text-xs font-black text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition hover:brightness-110"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3 py-1.5 text-xs font-black text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition hover:brightness-110 sm:gap-1.5 sm:px-4 sm:py-2"
             >
-              <span>去建房选 20 人</span>
+              <span>选 20 人开局</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -311,27 +312,29 @@ export default function RosterManagementPage() {
           </div>
         )}
 
-        {/* Inventory Overview Cards */}
-        <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="glass-stage rounded-2xl p-4 flex flex-col justify-between">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
-              <span>总库人数</span>
-              <Users className="h-4 w-4 text-amber-300" />
+        {/* Inventory Overview Cards (Compact 2-col on mobile so players show above the fold) */}
+        <section className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-5">
+          <div className="glass-stage col-span-2 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 lg:col-span-1 lg:flex-col lg:items-stretch lg:p-4">
+            <div>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+                <Users className="h-3.5 w-3.5 text-amber-300" />
+                <span>总库人数</span>
+              </div>
+              <div className="mt-1 flex items-baseline gap-1.5">
+                <span className="font-display text-2xl font-black text-white tabular-nums sm:text-3xl">
+                  {players.length}
+                </span>
+                <span className="text-xs text-slate-400">位球友</span>
+              </div>
             </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="font-display text-3xl font-black text-white tabular-nums">
-                {players.length}
-              </span>
-              <span className="text-xs text-slate-400">位球友</span>
-            </div>
-            <div className="mt-2 text-[11px]">
+            <div className="text-right text-[11px] lg:mt-2 lg:text-left">
               {readyToDraft ? (
-                <span className="text-emerald-300 font-semibold">
-                  ✓ 已满足 4-4-8-4 开局库存
+                <span className="inline-block rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300 lg:border-0 lg:bg-transparent lg:p-0">
+                  ✓ 满足 4-4-8-4 开局
                 </span>
               ) : (
                 <span className="text-amber-300/90">
-                  各星级达标后即可直接选人开局
+                  各星级达标即可开局
                 </span>
               )}
             </div>
@@ -350,39 +353,39 @@ export default function RosterManagementPage() {
                   setStarFilter((cur) => (cur === tier ? "all" : tier))
                 }
                 className={cn(
-                  "rounded-2xl border bg-gradient-to-b p-4 text-left transition hover:-translate-y-0.5",
+                  "rounded-2xl border bg-gradient-to-b p-3 text-left transition hover:-translate-y-0.5 sm:p-4",
                   theme.cardBorder,
                   theme.cardBg,
                   starFilter === tier && "ring-2 ring-white/50"
                 )}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-1">
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1 text-xs font-black",
+                      "inline-flex items-center gap-1 text-xs font-black whitespace-nowrap",
                       theme.badgeText
                     )}
                   >
-                    {tier === 5 && <Crown className="h-3.5 w-3.5 fill-amber-300" />}
+                    {tier === 5 && <Crown className="h-3 w-3 fill-amber-300 sm:h-3.5 sm:w-3.5" />}
                     {theme.shortLabel}
                   </span>
                   <span
                     className={cn(
-                      "rounded-full px-2 py-0.5 text-[10px] font-bold",
+                      "shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold",
                       enough
                         ? "bg-emerald-500/20 text-emerald-300"
                         : "bg-amber-500/20 text-amber-300"
                     )}
                   >
-                    {enough ? "充足" : `还差 ${minNeed - count}`}
+                    {enough ? "充足" : `差${minNeed - count}`}
                   </span>
                 </div>
-                <div className="mt-2 flex items-baseline gap-1.5 tabular-nums">
-                  <span className="font-display text-3xl font-black text-white">
+                <div className="mt-1.5 flex items-baseline gap-1 tabular-nums sm:mt-2">
+                  <span className="font-display text-2xl font-black text-white sm:text-3xl">
                     {count}
                   </span>
-                  <span className="text-xs text-slate-400">
-                    / 开局需 {minNeed} 人
+                  <span className="text-[11px] text-slate-400">
+                    / 需{minNeed}人
                   </span>
                 </div>
               </button>
@@ -405,12 +408,12 @@ export default function RosterManagementPage() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:w-auto sm:flex-wrap sm:pb-0">
                 <button
                   type="button"
                   onClick={() => setStarFilter("all")}
                   className={cn(
-                    "rounded-xl border px-3 py-1.5 text-xs font-bold transition",
+                    "shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-bold transition",
                     starFilter === "all"
                       ? "border-white/40 bg-white/15 text-white"
                       : "border-white/10 bg-slate-950/50 text-slate-400 hover:text-white"
@@ -424,7 +427,7 @@ export default function RosterManagementPage() {
                     type="button"
                     onClick={() => setStarFilter(tier)}
                     className={cn(
-                      "rounded-xl border px-2.5 py-1.5 text-xs font-bold transition tabular-nums",
+                      "shrink-0 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-bold transition tabular-nums",
                       starFilter === tier
                         ? cn(RARITY_THEMES[tier].badgeBg, RARITY_THEMES[tier].badgeText)
                         : "border-white/10 bg-slate-950/50 text-slate-400 hover:text-white"

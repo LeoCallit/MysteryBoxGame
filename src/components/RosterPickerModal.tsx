@@ -184,31 +184,31 @@ export function RosterPickerModal({
         className="glass-stage flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl shadow-2xl"
       >
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
-          <div className="flex items-center gap-2.5">
-            <Users className="h-5 w-5 text-amber-300" />
-            <div>
-              <h2 className="text-base font-black text-white">
-                从 ZBA 球员库勾选本场 20 人盲盒名单
+        <div className="flex items-start justify-between gap-2 border-b border-white/10 px-4 py-3 sm:px-5 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <Users className="h-4 w-4 shrink-0 text-amber-300 sm:h-5 sm:w-5" />
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-black text-white sm:text-base">
+                从 ZBA 球员库勾选 20 人
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="hidden text-xs text-slate-400 sm:block">
                 点击球员卡片即可选中；若需本场临时微调星级，直接点卡片底部星级按钮（不改总库原档）
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/roster"
-              className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 hover:bg-white/10 hover:text-white sm:px-3 sm:text-xs"
             >
-              管理球员库
+              管理库
               <ExternalLink className="h-3 w-3" />
             </Link>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-white/10 p-2 text-slate-400 hover:bg-white/10 hover:text-white"
+              className="rounded-xl border border-white/10 p-1.5 text-slate-400 hover:bg-white/10 hover:text-white sm:p-2"
             >
               <X className="h-4 w-4" />
             </button>
@@ -216,10 +216,10 @@ export function RosterPickerModal({
         </div>
 
         {/* Sticky Quota & Toolbar */}
-        <div className="border-b border-white/10 bg-slate-950/60 px-5 py-3 space-y-3">
+        <div className="border-b border-white/10 bg-slate-950/60 px-4 py-2.5 space-y-2 sm:px-5 sm:py-3 sm:space-y-3">
           {/* 4-4-8-4 Quota Meter */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2 tabular-nums">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="grid grid-cols-4 gap-1.5 tabular-nums sm:flex sm:flex-wrap sm:items-center sm:gap-2">
               {([5, 4, 3, 2] as StarTier[]).map((tier) => {
                 const theme = RARITY_THEMES[tier];
                 const cur = selectedCounts[tier];
@@ -233,23 +233,23 @@ export function RosterPickerModal({
                       setStarFilter((prev) => (prev === tier ? "all" : tier))
                     }
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-black transition",
+                      "inline-flex items-center justify-center gap-1 rounded-xl border px-1.5 py-1.5 text-[11px] font-black transition whitespace-nowrap sm:px-3 sm:text-xs",
                       full
                         ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
                         : cn(theme.badgeBg, theme.badgeText),
                       starFilter === tier && "ring-2 ring-white/50"
                     )}
                   >
-                    {tier === 5 && <Crown className="h-3 w-3 fill-amber-300" />}
+                    {tier === 5 && <Crown className="hidden h-3 w-3 fill-amber-300 sm:inline" />}
                     <span>{tier}★</span>
                     <span>
                       {cur}/{req}
                     </span>
-                    {full && <Check className="h-3 w-3 text-emerald-300" />}
+                    {full && <Check className="hidden h-3 w-3 text-emerald-300 sm:inline" />}
                   </button>
                 );
               })}
-              <span className="ml-1 text-xs font-bold text-slate-300">
+              <span className="hidden ml-1 text-xs font-bold text-slate-300 sm:inline">
                 已选{" "}
                 <span className={isReady ? "text-emerald-300" : "text-amber-300"}>
                   {totalSelected}
@@ -258,31 +258,42 @@ export function RosterPickerModal({
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="relative flex-1 sm:hidden">
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="搜球友..."
+                  className="w-full rounded-xl border border-white/10 bg-slate-900/90 py-1.5 pl-8 pr-2 text-xs text-white placeholder:text-slate-500 focus:border-amber-400/60 focus:outline-none"
+                />
+              </div>
               <button
                 type="button"
                 onClick={handleRandomFill}
                 disabled={roster.length === 0}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25 disabled:opacity-40"
+                className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-amber-400/40 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 transition hover:bg-amber-500/25 disabled:opacity-40 sm:gap-1.5 sm:px-3 sm:text-xs"
               >
                 <Dices className="h-3.5 w-3.5" />
-                随机补齐 4-4-8-4
+                <span>随机补齐</span>
+                <span className="hidden sm:inline">4-4-8-4</span>
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedMap({})}
                 disabled={totalSelected === 0}
-                className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 disabled:opacity-40"
+                className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 hover:bg-white/10 disabled:opacity-40 sm:px-3 sm:text-xs"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 清空
               </button>
             </div>
           </div>
 
-          {/* Search + Tip */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="relative flex-1 min-w-[200px] max-w-sm">
+          {/* Desktop Search + Tip */}
+          <div className={cn("items-center justify-between gap-2", tipMsg ? "flex" : "hidden sm:flex")}>
+            <div className="relative hidden flex-1 max-w-sm sm:block">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
               <input
                 type="text"
@@ -293,7 +304,7 @@ export function RosterPickerModal({
               />
             </div>
             {tipMsg && (
-              <span className="text-xs font-semibold text-amber-300">{tipMsg}</span>
+              <span className="text-[11px] font-semibold text-amber-300 sm:text-xs">{tipMsg}</span>
             )}
           </div>
         </div>
@@ -416,24 +427,32 @@ export function RosterPickerModal({
         </div>
 
         {/* Footer Confirm */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-slate-950/80 px-5 py-3.5">
-          <div className="text-xs">
+        <div className="flex items-center justify-between gap-2.5 border-t border-white/10 bg-slate-950/85 px-4 py-3 sm:px-5 sm:py-3.5">
+          <div className="min-w-0 text-xs">
             {isReady ? (
               <span className="inline-flex items-center gap-1.5 font-bold text-emerald-300">
-                <CheckCircle2 className="h-4 w-4" />
-                已选满 20 人且符合 4-4-8-4 配额，随时可填入盲盒！
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <span className="sm:hidden">已满 20 人 ✓</span>
+                <span className="hidden sm:inline">
+                  已选满 20 人且符合 4-4-8-4 配额，随时可填入盲盒！
+                </span>
               </span>
             ) : (
-              <span className="text-slate-400">
-                请凑齐 4个5★、4个4★、8个3★、4个2★（当前已选 {totalSelected}/20）
+              <span className="text-slate-400 tabular-nums">
+                <span className="sm:hidden">
+                  已选 <strong className="text-amber-300">{totalSelected}</strong>/20 人
+                </span>
+                <span className="hidden sm:inline">
+                  请凑齐 4个5★、4个4★、8个3★、4个2★（当前已选 {totalSelected}/20）
+                </span>
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-white/10 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10"
+              className="hidden sm:inline-block rounded-xl border border-white/10 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10"
             >
               取消
             </button>
@@ -441,9 +460,9 @@ export function RosterPickerModal({
               type="button"
               disabled={!isReady}
               onClick={handleConfirm}
-              className="rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-6 py-2 text-xs font-black text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="whitespace-nowrap rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 text-xs font-black text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed sm:px-6"
             >
-              确认导入这 20 人到本场盲盒
+              确认导入 20 人
             </button>
           </div>
         </div>

@@ -91,32 +91,41 @@ export function FinalReportModal({
         className="glass-stage flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl shadow-2xl"
       >
         {/* Top Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
-          <div className="flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-amber-400" />
-            <h2 className="text-base font-black text-white">
-              20 盲盒选秀收官 · 终局分队战报
-            </h2>
+        <div className="flex flex-col gap-2.5 border-b border-white/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <Trophy className="h-4 w-4 shrink-0 text-amber-400 sm:h-5 sm:w-5" />
+              <h2 className="truncate text-sm font-black text-white sm:text-base">
+                20 盲盒选秀收官 · 终局战报
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-xl border border-white/10 p-1.5 text-slate-400 hover:bg-white/10 hover:text-white sm:hidden"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={handleCopyText}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/25"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/25 sm:gap-1.5 sm:px-3.5 sm:py-2"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? "已复制微信战报" : "复制微信群战报"}
+              {copied ? "已复制战报" : "复制战报"}
             </button>
 
             <button
               type="button"
               onClick={handleExportPoster}
               disabled={exporting}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 text-xs font-black text-slate-950 transition hover:brightness-110 disabled:opacity-50"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3.5 py-1.5 text-xs font-black text-slate-950 transition hover:brightness-110 disabled:opacity-50 sm:gap-1.5 sm:px-4 sm:py-2"
             >
               <Download className="h-3.5 w-3.5" />
-              {exporting ? "生成海报中..." : "导出高清分队海报"}
+              {exporting ? "生成中..." : "导出海报"}
             </button>
 
             {isHost && (
@@ -124,7 +133,7 @@ export function FinalReportModal({
                 type="button"
                 onClick={onRematch}
                 disabled={rematching}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3.5 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-500/25 disabled:opacity-50"
+                className="inline-flex whitespace-nowrap items-center gap-1 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-200 transition hover:bg-sky-500/25 disabled:opacity-50 sm:gap-1.5 sm:px-3.5 sm:py-2"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {rematching ? "重置中..." : "再来一局"}
@@ -134,7 +143,7 @@ export function FinalReportModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-white/10 p-2 text-slate-400 hover:bg-white/10 hover:text-white"
+              className="hidden rounded-xl border border-white/10 p-2 text-slate-400 hover:bg-white/10 hover:text-white sm:inline-flex"
             >
               <X className="h-4 w-4" />
             </button>
@@ -214,7 +223,7 @@ export function FinalReportModal({
                 >
                   <div
                     className={cn(
-                      "border-b bg-gradient-to-r px-4 py-3 flex items-center justify-between",
+                      "border-b bg-gradient-to-r px-3.5 py-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:px-4",
                       side.headerGrad
                     )}
                   >

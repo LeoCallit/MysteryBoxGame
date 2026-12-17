@@ -61,13 +61,13 @@ export function SpectatorBar({ reactions, onSendReaction }: SpectatorBarProps) {
       <div className="glass-stage mt-4 rounded-2xl p-3">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           {/* Quick Emoji Reactions */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:flex-wrap sm:pb-0">
             {QUICK_REACTIONS.map((item) => (
               <button
                 key={item.label}
                 type="button"
                 onClick={() => onSendReaction("emoji", `${item.emoji} ${item.label}`)}
-                className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-amber-500/15 hover:text-amber-100 active:scale-95"
+                className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400/50 hover:bg-amber-500/15 hover:text-amber-100 active:scale-95"
               >
                 <span>{item.emoji}</span>
                 <span>{item.label}</span>

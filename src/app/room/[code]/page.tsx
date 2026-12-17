@@ -614,38 +614,38 @@ export default function RoomArenaPage({
 
       {/* Top Broadcast Header */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#050811]/88 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
           {/* Left: Back + Title + Code */}
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-initial sm:gap-3">
             <Link
               href="/"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white sm:h-9 sm:w-9"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h1 className="truncate text-sm font-black text-white sm:text-base">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <h1 className="truncate text-xs font-black text-white sm:text-base">
                   {room.title}
                 </h1>
                 <button
                   type="button"
                   onClick={() => handleCopyInvite("code")}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-amber-400/35 bg-amber-500/15 px-2 py-0.5 font-mono text-xs font-black tracking-widest text-amber-200 hover:bg-amber-500/25"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-amber-400/35 bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-black tracking-wider text-amber-200 hover:bg-amber-500/25 sm:px-2 sm:text-xs sm:tracking-widest"
                 >
                   {room.code}
-                  <Copy className="h-3 w-3" />
+                  <Copy className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
                 </button>
               </div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
-                <span className="inline-flex items-center gap-1 text-emerald-300">
-                  <Radio className="h-3 w-3 animate-pulse text-red-400" />
-                  {onlineCount} 人在线
+              <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-400 sm:gap-2 sm:text-[11px]">
+                <span className="inline-flex shrink-0 items-center gap-1 text-emerald-300">
+                  <Radio className="h-2.5 w-2.5 animate-pulse text-red-400 sm:h-3 sm:w-3" />
+                  {onlineCount}人在线
                 </span>
                 <span>·</span>
-                <span>{room.draftMode === "snake" ? "蛇形 ABBA" : "标准 ABAB"}</span>
-                <span>·</span>
-                <span className="text-slate-500">
+                <span className="shrink-0">{room.draftMode === "snake" ? "蛇形" : "交替"}</span>
+                <span className="hidden sm:inline">·</span>
+                <span className="hidden text-slate-500 sm:inline">
                   {state.mode === "supabase" ? "Supabase 联机" : "本地演示模式"}
                 </span>
               </div>
@@ -659,11 +659,12 @@ export default function RoomArenaPage({
           />
 
           {/* Right Controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setPoolModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold text-slate-200 transition hover:bg-white/10"
+              title="查看 20 人大名单"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 text-xs font-bold text-slate-200 transition hover:bg-white/10 sm:h-9 sm:px-3"
             >
               <Users className="h-3.5 w-3.5 text-amber-300" />
               <span className="hidden sm:inline">20人名单</span>
@@ -672,17 +673,18 @@ export default function RoomArenaPage({
             <button
               type="button"
               onClick={() => handleCopyInvite("link")}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-500/25"
+              className="inline-flex h-8 shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-sky-400/35 bg-sky-500/15 px-2.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25 sm:h-9 sm:gap-1.5 sm:px-3 sm:text-xs"
             >
               <Share2 className="h-3.5 w-3.5" />
-              <span>分享约战/观战</span>
+              <span className="sm:hidden">分享</span>
+              <span className="hidden sm:inline">分享约战/观战</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSoundEnabled((v) => !v)}
               title={soundEnabled ? "关闭音效" : "开启音效"}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white sm:h-9 sm:w-9"
             >
               {soundEnabled ? (
                 <Volume2 className="h-4 w-4 text-amber-300" />
@@ -694,10 +696,10 @@ export default function RoomArenaPage({
         </div>
 
         {/* Mobile/Tablet Remaining Star Counter Strip */}
-        <div className="border-t border-white/5 px-4 py-2 xl:hidden">
+        <div className="border-t border-white/5 px-3 py-1.5 xl:hidden">
           <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2">
-            <span className="text-[10px] font-bold tracking-wider text-slate-500">
-              剩余盲盒
+            <span className="shrink-0 text-[10px] font-bold tracking-wider text-slate-500">
+              剩余
             </span>
             <RemainingStarCounter remaining={state.remainingStars} />
           </div>

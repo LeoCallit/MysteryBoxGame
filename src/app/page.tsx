@@ -55,29 +55,29 @@ export default function HomePage() {
       </svg>
 
       {/* Top Navigation */}
-      <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-        <div className="flex items-center gap-3">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 shadow-[0_0_24px_rgba(245,158,11,0.45)]">
-            <Trophy className="h-5 w-5 text-slate-950 stroke-[2.5]" />
+      <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-4 sm:px-8 sm:py-5">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 shadow-[0_0_24px_rgba(245,158,11,0.45)] sm:h-10 sm:w-10">
+            <Trophy className="h-4 w-4 text-slate-950 stroke-[2.5] sm:h-5 sm:w-5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-display text-xl font-black tracking-wider text-white">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="truncate whitespace-nowrap font-display text-base font-black tracking-wider text-white sm:text-xl">
                 ZBA DRAFT LIVE
               </span>
-              <span className="rounded border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-amber-300">
+              <span className="hidden shrink-0 rounded border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-amber-300 sm:inline-block">
                 20-BOX
               </span>
             </div>
-            <p className="text-[11px] tracking-wide text-slate-400">
+            <p className="truncate text-[10px] tracking-wide text-slate-400 sm:text-[11px]">
               篮球运动员盲盒约战分队秀
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           {runtimeMode && (
-            <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-900/70 px-3 py-1 text-xs text-slate-300">
+            <div className="hidden md:flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-900/70 px-3 py-1 text-xs text-slate-300 whitespace-nowrap">
               <span
                 className={`h-2 w-2 rounded-full ${
                   runtimeMode === "supabase"
@@ -90,18 +90,19 @@ export default function HomePage() {
           )}
           <Link
             href="/roster"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white"
+            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm"
           >
-            <Users className="h-4 w-4 text-amber-300" />
+            <Users className="h-3.5 w-3.5 text-amber-300 sm:h-4 sm:w-4" />
             <span className="hidden sm:inline">ZBA 球员库</span>
             <span className="sm:hidden">球员库</span>
           </Link>
           <Link
             href="/create"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-4 py-2 text-sm font-semibold text-amber-200 transition hover:bg-amber-500/25 hover:border-amber-300/70"
+            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-amber-400/40 bg-amber-500/15 px-2.5 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25 hover:border-amber-300/70 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-sm"
           >
-            <Plus className="h-4 w-4" />
-            新建约战
+            <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <span>新建</span>
+            <span className="hidden sm:inline">约战</span>
           </Link>
         </div>
       </header>
@@ -138,15 +139,18 @@ export default function HomePage() {
               </p>
 
               {/* Star Pool Quota Visual Strip */}
-              <div className="mt-6 flex flex-wrap gap-2">
-                <RarityPill stars={5} />
-                <span className="self-center text-xs text-slate-500">×4</span>
-                <RarityPill stars={4} />
-                <span className="self-center text-xs text-slate-500">×4</span>
-                <RarityPill stars={3} />
-                <span className="self-center text-xs text-slate-500">×8</span>
-                <RarityPill stars={2} />
-                <span className="self-center text-xs text-slate-500">×4</span>
+              <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-2">
+                {([
+                  [5, 4],
+                  [4, 4],
+                  [3, 8],
+                  [2, 4],
+                ] as const).map(([stars, qty]) => (
+                  <span key={stars} className="inline-flex items-center gap-1 whitespace-nowrap">
+                    <RarityPill stars={stars} />
+                    <span className="text-xs font-mono text-slate-400">×{qty}</span>
+                  </span>
+                ))}
               </div>
 
               {/* Action Controls */}
