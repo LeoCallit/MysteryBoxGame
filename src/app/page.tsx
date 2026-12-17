@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -24,14 +24,6 @@ import { RarityPill } from "@/components/RarityPill";
 export default function HomePage() {
   const router = useRouter();
   const [roomCode, setRoomCode] = useState("");
-  const [runtimeMode, setRuntimeMode] = useState<"supabase" | "local" | null>(null);
-
-  useEffect(() => {
-    fetch("/api/config")
-      .then((r) => r.json())
-      .then((d) => setRuntimeMode(d.mode))
-      .catch(() => {});
-  }, []);
 
   const handleJoinRoom = (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,18 +68,6 @@ export default function HomePage() {
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-          {runtimeMode && (
-            <div className="hidden md:flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-900/70 px-3 py-1 text-xs text-slate-300 whitespace-nowrap">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  runtimeMode === "supabase"
-                    ? "bg-emerald-400 shadow-[0_0_8px_#34d399]"
-                    : "bg-amber-400 shadow-[0_0_8px_#fbbf24]"
-                }`}
-              />
-              {runtimeMode === "supabase" ? "Supabase 实时联机就绪" : "本地演示模式"}
-            </div>
-          )}
           <Link
             href="/roster"
             className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm"
@@ -248,7 +228,7 @@ export default function HomePage() {
                       #07
                     </div>
                     <div className="mt-2 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-slate-300">
-                      服务端加密封盒
+                      随机加密封盒
                     </div>
                   </div>
                 </div>
@@ -290,8 +270,8 @@ export default function HomePage() {
             {
               icon: ShieldCheck,
               color: "text-emerald-300 bg-emerald-500/15 border-emerald-400/30",
-              title: "防抓包零透视洗牌",
-              desc: "服务端加密洗牌封盒，未拆盲盒绝不下发球员数据，并发防双击，保证选人百分百公平。",
+              title: "随机盲封零透视",
+              desc: "开局自动随机洗牌封盒，拆盒前全程保密，保证两队每一次选人绝对公平公正。",
             },
             {
               icon: Eye,
@@ -330,7 +310,7 @@ export default function HomePage() {
         <footer className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
           <div className="flex items-center gap-2">
             <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-            <span>ZBA Mystery Box Draft · Next.js + Supabase Realtime · Vercel Ready</span>
+            <span>ZBA Mystery Box Draft · 篮球盲盒选秀夜</span>
           </div>
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1">

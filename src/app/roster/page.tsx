@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ClipboardPaste,
   Crown,
-  Database,
   Edit3,
   Plus,
   Search,
@@ -42,7 +41,6 @@ const EMPTY_FORM: PlayerInput = {
 
 export default function RosterManagementPage() {
   const [players, setPlayers] = useState<RosterPlayer[]>([]);
-  const [mode, setMode] = useState<"supabase" | "local" | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -76,7 +74,6 @@ export default function RosterManagementPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "加载球员库失败");
       setPlayers(data.players || []);
-      setMode(data.mode || null);
       setErrorMsg(null);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "加载球员库失败");
@@ -257,12 +254,6 @@ export default function RosterManagementPage() {
                 <h1 className="truncate text-sm font-black tracking-wide text-white sm:text-lg">
                   ZBA 球员库
                 </h1>
-                {mode && (
-                  <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-semibold text-slate-300">
-                    <Database className="h-3 w-3 text-emerald-400" />
-                    {mode === "supabase" ? "云端持久化" : "本地持久化"}
-                  </span>
-                )}
               </div>
               <p className="hidden text-xs text-slate-400 sm:block">
                 统一维护所有 ZBA 球友档案与星级，每次开局直接从中勾选 20 人即可封箱

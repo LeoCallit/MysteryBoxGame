@@ -169,7 +169,7 @@ export default function CreateRoomPage() {
     a.download = `zba-players-20.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast("已导出 20 人 JSON 模板");
+    showToast("已导出 20 人名单模板");
   };
 
   const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -179,7 +179,7 @@ export default function CreateRoomPage() {
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        if (!Array.isArray(parsed)) throw new Error("JSON 顶层必须是数组");
+        if (!Array.isArray(parsed)) throw new Error("文件格式不正确");
         const mapped: PlayerInput[] = parsed.map((item) => ({
           name: String(item.name || ""),
           stars: (Number(item.stars) === 5 ||
@@ -194,10 +194,10 @@ export default function CreateRoomPage() {
           bio: String(item.bio || ""),
         }));
         setPlayers(mapped);
-        showToast(`已从 JSON 导入 ${mapped.length} 名球员`);
+        showToast(`已从模板导入 ${mapped.length} 名球员`);
       } catch (err) {
         setErrorMsg(
-          err instanceof Error ? `JSON 导入失败: ${err.message}` : "JSON 解析失败"
+          err instanceof Error ? `模板导入失败: ${err.message}` : "模板文件解析失败"
         );
       }
     };
@@ -287,7 +287,7 @@ export default function CreateRoomPage() {
                 配置 20 盲盒 & 约战规则
               </h1>
               <p className="hidden text-xs text-slate-400 sm:block">
-                封箱后将在服务端随机打乱入盒，任何客户端无法提前透视
+                封箱后将随机打乱入盒，开盒前全程保密、杜绝透视
               </p>
             </div>
           </div>
@@ -561,7 +561,7 @@ export default function CreateRoomPage() {
                 type="button"
                 onClick={handleExportJson}
                 className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-slate-300 transition hover:bg-white/10"
-                title="导出 JSON 模板"
+                title="导出名单模板"
               >
                 <Download className="h-3.5 w-3.5" />
                 导出
@@ -570,7 +570,7 @@ export default function CreateRoomPage() {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-slate-300 transition hover:bg-white/10"
-                title="导入 JSON 模板"
+                title="导入名单模板"
               >
                 <Upload className="h-3.5 w-3.5" />
                 导入

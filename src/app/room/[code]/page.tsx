@@ -643,10 +643,8 @@ export default function RoomArenaPage({
                   {onlineCount}人在线
                 </span>
                 <span>·</span>
-                <span className="shrink-0">{room.draftMode === "snake" ? "蛇形" : "交替"}</span>
-                <span className="hidden sm:inline">·</span>
-                <span className="hidden text-slate-500 sm:inline">
-                  {state.mode === "supabase" ? "Supabase 联机" : "本地演示模式"}
+                <span className="shrink-0">
+                  {room.draftMode === "snake" ? "蛇形选秀" : "标准交替"}
                 </span>
               </div>
             </div>
